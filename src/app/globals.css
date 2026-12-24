@@ -1,26 +1,257 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================
+   PizzaHub - Global Design System
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #fffdf9;
+  --foreground: #24211e;
+
+  --primary: #e63924;
+  --primary-hover: #c92d1c;
+
+  --secondary: #ffb703;
+  --secondary-hover: #f2a900;
+
+  --muted: #77716b;
+  --border: #eee8df;
+
+  --surface: #ffffff;
+  --surface-soft: #fff5ed;
+
+  --success: #16a34a;
+  --danger: #dc2626;
+
+  --radius: 14px;
 }
 
+.dark {
+  color-scheme: dark;
+
+  --background: #12100e;
+  --foreground: #f5efe9;
+
+  --primary: #ef442e;
+  --primary-hover: #d83622;
+
+  --secondary: #ffb703;
+  --secondary-hover: #f2a900;
+
+  --muted: #aba197;
+  --border: #2c2622;
+
+  --surface: #1b1714;
+  --surface-soft: #221c18;
+
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
+/* Tailwind Theme */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Base rules (inside @layer base so Tailwind utilities like p-*, m-* always win!) */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--surface-soft);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d7cfc4;
+    border-radius: 20px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: #423932;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Reusable Container */
+.container-custom {
+  width: min(100% - 40px, 1280px);
+  margin-inline: auto;
+}
+
+/* Section Styling */
+.section-padding {
+  padding-block: 80px;
+}
+
+.section-subtitle {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #e63924 0%, #c92519 100%);
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgb(230 57 36 / 28%);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--secondary);
+  color: #24211e;
+  border: 1px solid var(--secondary);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--secondary-hover);
+  transform: translateY(-2px);
+}
+
+/* Cards */
+.pizza-card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.pizza-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 35px rgb(36 33 30 / 10%);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.55s ease both;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container-custom {
+    width: min(100% - 32px, 1280px);
+  }
+  .section-padding {
+    padding-block: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
