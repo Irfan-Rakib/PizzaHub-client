@@ -1,3 +1,9 @@
+# PizzaHub — Pizza Ordering & Delivery Platform
+
+🔗 **Live Demo:** [https://pizza-hub-client-rra1.vercel.app/](https://pizza-hub-client-rra1.vercel.app/)
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://pizza-hub-client-rra1.vercel.app/)
+
 # PizzaHub Client
 
 PizzaHub is the Next.js 16 App Router frontend for the PizzaHub marketplace. It uses Better Auth for accounts and MongoDB-backed JWT authentication, and communicates with the separate Express API.
